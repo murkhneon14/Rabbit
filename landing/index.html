@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rabbit — Your Tiny Desk Companion</title>
+    <meta name="description"
+        content="A cute desk companion with an OLED face, Mochi animations, Pomodoro timer, task management & BLE dashboard. Sits on your desk, keeps you productive. Pre-order from ₹1,999.">
+    <meta name="keywords"
+        content="desk companion, productivity, pomodoro timer, ESP32, OLED, desk robot, desk pet, task manager, rabbit">
+    <meta property="og:title" content="Rabbit — Your Tiny Desk Companion">
+    <meta property="og:description"
+        content="A cute desk companion that keeps you focused. Mochi animations, Pomodoro timer, BLE dashboard. Pre-order from ₹1,999.">
+    <meta property="og:type" content="website">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- ========== NAVBAR ========== -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-inner">
+            <a href="#" class="nav-logo">
+                <span class="logo-icon">🐰</span>
+                <span class="logo-text">Rabbit</span>
+            </a>
+            <div class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#faq">FAQ</a>
+                <a href="#roadmap">Roadmap</a>
+            </div>
+            <a href="#pricing" class="nav-cta">Pre-order</a>
+        </div>
+    </nav>
+
+    <!-- ========== HERO ========== -->
+    <section class="hero" id="hero">
+        <div class="hero-glow"></div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="badge-dot"></span>
+                Now accepting pre-orders — Batch 1
+            </div>
+            <h1 class="hero-title">
+                Your tiny desk buddy<br>
+                <span class="gradient-text">for getting stuff done.</span>
+            </h1>
+            <p class="hero-subtitle">
+                A cute desk companion with expressive eyes, Mochi animations & a BLE-connected productivity dashboard.
+                It celebrates when you finish tasks, focuses when you work, and sleeps when you're away.
+            </p>
+            <div class="hero-actions">
+                <a href="#pricing" class="btn btn-primary btn-lg">
+                    Pre-order for ₹999
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </a>
+                <a href="#features" class="btn btn-ghost btn-lg">See what it does</a>
+            </div>
+            <div class="hero-proof">
+                <div class="proof-avatars">
+                    <div class="avatar" style="background: #4ade80;">N</div>
+                    <div class="avatar" style="background: #60a5fa;">R</div>
+                    <div class="avatar" style="background: #f472b6;">S</div>
+                    <div class="avatar" style="background: #facc15;">A</div>
+                </div>
+                <span class="proof-text">Join 20+ early supporters</span>
+            </div>
+        </div>
+
+        <!-- Hero Product Images -->
+        <div class="hero-images">
+            <div class="hero-image-card hero-image-secondary">
+                <img src="images/rabbit-hero-1.jpeg" alt="Rabbit desk companion close-up showing the OLED face"
+                    id="hero-img-2">
+                <div class="image-label">
+                    <span class="label-arrow">↗</span>
+                    Meet Rabbit
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FEATURES MARQUEE ========== -->
+    <section class="marquee-section">
+        <div class="marquee">
+            <div class="marquee-track">
+                <span>Mochi Animations</span>
+                <span class="marquee-dot">✦</span>
+                <span>Pomodoro Timer</span>
+                <span class="marquee-dot">✦</span>
+                <span>BLE Dashboard</span>
+                <span class="marquee-dot">✦</span>
+                <span>Task Manager</span>
+                <span class="marquee-dot">✦</span>
+                <span>Pet Mode</span>
+                <span class="marquee-dot">✦</span>
+                <span>Sleep Animations</span>
+                <span class="marquee-dot">✦</span>
+                <span>Touch Reactive</span>
+                <span class="marquee-dot">✦</span>
+                <span>ESP32-C3</span>
+                <span class="marquee-dot">✦</span>
+                <span>Mochi Animations</span>
+                <span class="marquee-dot">✦</span>
+                <span>Pomodoro Timer</span>
+                <span class="marquee-dot">✦</span>
+                <span>BLE Dashboard</span>
+                <span class="marquee-dot">✦</span>
+                <span>Task Manager</span>
+                <span class="marquee-dot">✦</span>
+                <span>Pet Mode</span>
+                <span class="marquee-dot">✦</span>
+                <span>Sleep Animations</span>
+                <span class="marquee-dot">✦</span>
+                <span>Touch Reactive</span>
+                <span class="marquee-dot">✦</span>
+                <span>ESP32-C3</span>
+                <span class="marquee-dot">✦</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FEATURES ========== -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">FEATURES</span>
+                <h2 class="section-title">Everything you need to<br><span class="gradient-text">stay productive</span>
+                </h2>
+                <p class="section-subtitle">Built-in tools that work together with your desk companion.</p>
+            </div>
+
+            <div class="features-grid">
+                <!-- Feature 1 -->
+                <div class="feature-card feature-large">
+                    <div class="feature-icon">🍡</div>
+                    <h3>Mochi Mode</h3>
+                    <p>Boots into randomized Dasai Mochi animations — 12 expressive emotes cycling on your tiny OLED
+                        display. It's like having a living sticker on your desk.</p>
+                </div>
+                <!-- Feature 2 -->
+                <div class="feature-card">
+                    <div class="feature-icon">🐰</div>
+                    <h3>Pet Mode</h3>
+                    <p>Physics-based animated eyes that wander, blink, track an invisible fly, stargaze, yawn, and
+                        eventually fall asleep with Zzz bubbles. Touch it for reactions!</p>
+                </div>
+                <!-- Feature 3 -->
+                <div class="feature-card">
+                    <div class="feature-icon">🍅</div>
+                    <h3>Pomodoro Timer</h3>
+                    <p>25-min focus sessions with breaks. The display shows a live countdown, progress bar, and session
+                        count. Start from the device or dashboard.</p>
+                </div>
+                <!-- Feature 4 -->
+                <div class="feature-card">
+                    <div class="feature-icon">📋</div>
+                    <h3>Task Management</h3>
+                    <p>Send tasks from the web dashboard → Rabbit displays it. Complete from web → happy Mochi
+                        celebration on screen. Track focus time per task.</p>
+                </div>
+                <!-- Feature 5 -->
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3>BLE Dashboard</h3>
+                    <p>Web Bluetooth connection — no app install needed. Control modes, send reactions, manage tasks,
+                        sync time, and monitor stats all from your browser.</p>
+                </div>
+                <!-- Feature 6 -->
+                <div class="feature-card">
+                    <div class="feature-icon">👆</div>
+                    <h3>Touch Reactive</h3>
+                    <p>1 tap = curious, 2 taps = happy, 3 = dizzy, 4 = angry, 5+ = mind blown. Long press cycles through
+                        Mochi → Pet → Clock modes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== HOW IT WORKS ========== -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">HOW IT WORKS</span>
+                <h2 class="section-title">Sits on your desk,<br><span class="gradient-text">keeps you on track</span>
+                </h2>
+            </div>
+
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">01</div>
+                    <h3>Plug it in</h3>
+                    <p>Connect via USB-C. Rabbit boots into Mochi mode with randomized animations — ready in seconds.
+                    </p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">02</div>
+                    <h3>Connect via BLE</h3>
+                    <p>Open the web dashboard in Chrome. Click connect — Rabbit pairs instantly via Bluetooth. No app
+                        needed.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">03</div>
+                    <h3>Get productive</h3>
+                    <p>Send tasks, start focus timers, trigger reactions. Rabbit celebrates your wins and keeps you
+                        accountable.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== BOREDOM STAGES ========== -->
+    <section class="personality" id="personality">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">PERSONALITY</span>
+                <h2 class="section-title">It has a life of its own</h2>
+                <p class="section-subtitle">Leave Rabbit alone and watch its personality unfold through 7 boredom
+                    stages.</p>
+            </div>
+
+            <div class="stages-timeline">
+                <div class="stage">
+                    <div class="stage-time">0–15s</div>
+                    <div class="stage-content">
+                        <div class="stage-emoji">😌</div>
+                        <h4>Gentle Breathing</h4>
+                        <p>Slow sinusoidal eye movements, subtle breathing animation</p>
+                    </div>
+                </div>
+                <div class="stage">
+                    <div class="stage-time">15–30s</div>
+                    <div class="stage-content">
+                        <div class="stage-emoji">🪰</div>
+                        <h4>Tracking a Fly</h4>
+                        <p>Eyes follow an invisible bouncing fly across the screen</p>
+                    </div>
+                </div>
+                <div class="stage">
+                    <div class="stage-time">30–50s</div>
+                    <div class="stage-content">
+                        <div class="stage-emoji">🤨</div>
+                        <h4>Suspicious</h4>
+                        <p>Squinting and looking around suspiciously</p>
+                    </div>
+                </div>
+                <div class="stage">
+                    <div class="stage-time">50–70s</div>
+                    <div class="stage-content">
+                        <div class="stage-emoji">✨</div>
+                        <h4>Stargazing</h4>
+                        <p>Eyes go wide and look up, sparkle effects</p>
+                    </div>
+                </div>
+                <div class="stage">
+                    <div class="stage-time">70–90s</div>
+                    <div class="stage-content">
+                        <div class="stage-emoji">😒</div>
+                        <h4>Getting Bored</h4>
+                        <p>Heavy eyelids, occasional sigh sounds</p>
+                    </div>
+                </div>
+                <div class="stage">
+                    <div class="stage-time">90–120s</div>
+                    <div class="stage-content">
+                        <div class="stage-emoji">🥱</div>
+                        <h4>Yawning</h4>
+                        <p>Eyes flutter, yawning animations, nodding off</p>
+                    </div>
+                </div>
+                <div class="stage">
+                    <div class="stage-time">120s+</div>
+                    <div class="stage-content">
+                        <div class="stage-emoji">😴</div>
+                        <h4>Deep Sleep</h4>
+                        <p>Eyes barely open, floating Zzz, occasional dream twitches</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== WHAT'S INSIDE ========== -->
+    <section class="whats-inside" id="specs">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">WHAT'S INSIDE</span>
+                <h2 class="section-title">Tiny but <span class="gradient-text">mighty</span></h2>
+            </div>
+
+            <div class="specs-grid">
+                <div class="spec-item">
+                    <div class="spec-icon">⚡</div>
+                    <div class="spec-label">ESP32-C3</div>
+                    <div class="spec-desc">RISC-V, WiFi + BLE</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-icon">🖥️</div>
+                    <div class="spec-label">0.96" OLED</div>
+                    <div class="spec-desc">128×64 SSD1306</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-icon">👆</div>
+                    <div class="spec-label">Touch Sensor</div>
+                    <div class="spec-desc">TTP223 capacitive</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-icon">🔊</div>
+                    <div class="spec-label">Speaker</div>
+                    <div class="spec-desc">Piezo buzzer for sounds</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-icon">🔌</div>
+                    <div class="spec-label">USB-C Power</div>
+                    <div class="spec-desc">Plug into any USB port</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-icon">📦</div>
+                    <div class="spec-label">Compact Build</div>
+                    <div class="spec-desc">Fits anywhere on your desk</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== PRICING ========== -->
+    <section class="pricing" id="pricing">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">✨ BATCH 1 — FOUNDERS PRICING</span>
+                <h2 class="section-title">Pricing for early supporters<br><span class="gradient-text">(thank youuu
+                        💚)</span></h2>
+            </div>
+
+            <div class="pricing-card">
+                <div class="pricing-card-inner">
+                    <div class="pricing-badge">You save ₹1,000</div>
+
+                    <div class="pricing-amount">
+                        <span class="price-current">₹999</span>
+                        <span class="price-original">₹,999</span>
+                        <span class="price-label">one-time</span>
+                    </div>
+                    <p class="pricing-note">One-time payment, no subscriptions ever</p>
+
+                    <ul class="pricing-features">
+                        <li>
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <circle cx="10" cy="10" r="10" fill="#22c55e" opacity="0.15" />
+                                <path d="M6 10l3 3 5-5" stroke="#22c55e" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                            1× Rabbit companion + web dashboard access
+                        </li>
+                        <li>
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <circle cx="10" cy="10" r="10" fill="#22c55e" opacity="0.15" />
+                                <path d="M6 10l3 3 5-5" stroke="#22c55e" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                            Only 50 made for Batch 1
+                        </li>
+                        <li>
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <circle cx="10" cy="10" r="10" fill="#22c55e" opacity="0.15" />
+                                <path d="M6 10l3 3 5-5" stroke="#22c55e" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                            All firmware updates forever
+                        </li>
+                        <li>
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <circle cx="10" cy="10" r="10" fill="#22c55e" opacity="0.15" />
+                                <path d="M6 10l3 3 5-5" stroke="#22c55e" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                            Early features & priority support
+                        </li>
+                        <li>
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <circle cx="10" cy="10" r="10" fill="#22c55e" opacity="0.15" />
+                                <path d="M6 10l3 3 5-5" stroke="#22c55e" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                            Big hug & thank you for believing early 🤗
+                        </li>
+                    </ul>
+
+                    <div class="pricing-batch">
+                        <div class="batch-info">
+                            <span>Founders Batch 1</span>
+                            <span class="batch-count">47 of 50 spots left</span>
+                        </div>
+                        <div class="batch-bar">
+                            <div class="batch-fill" style="width: 6%;"></div>
+                        </div>
+                        <span class="batch-claimed">3 of 50 claimed</span>
+                    </div>
+
+                    <button class="btn btn-primary btn-xl" id="btn-preorder" onclick="handlePreorder()">
+                        Pre-order · Ships in ~ 14 days
+                    </button>
+
+                    <p class="pricing-guarantee">💳 Powered by Razorpay · Secure payment</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FAQ ========== -->
+    <section class="faq" id="faq">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">FAQ</span>
+                <h2 class="section-title">Questions & answers</h2>
+            </div>
+
+            <div class="faq-list">
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">
+                        <span>What exactly is Rabbit?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Rabbit is a tiny desk companion built on ESP32-C3 with a 0.96" OLED display. It shows
+                            expressive animated faces, cute Mochi sticker animations, and connects to a web dashboard
+                            via Bluetooth for productivity features like Pomodoro timer, task management, and real-time
+                            stats. Think of it as a desk pet that also keeps you productive.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">
+                        <span>Who is this for?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Anyone who sits at a desk! Developers, students, gamers, remote workers, designers,
+                            freelancers — if you spend time at a computer and want a cute companion to keep you focused
+                            and entertained, Rabbit is for you.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">
+                        <span>How does the BLE dashboard work?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Open the web dashboard in Chrome (or any Web Bluetooth-enabled browser), click "Connect", and
+                            Rabbit pairs instantly via Bluetooth Low Energy. No app install, no WiFi needed. You can
+                            control modes, send tasks, trigger emote reactions, start focus timers, and see real-time
+                            stats — all from your browser.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">
+                        <span>What does touch do?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Rabbit has a capacitive touch sensor. In Pet mode: 1 tap = curious, 2 taps = happy purr, 3
+                            taps = dizzy, 4 taps = angry, 5+ taps = mind blown. Long press cycles through Mochi → Pet →
+                            Clock modes. In Pomodoro mode, tap toggles start/pause. Each reaction has a unique sound and
+                            eye animation!</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">
+                        <span>How much does it cost? Any subscriptions?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Rabbit is ₹1,999 for Batch 1 founders (regular price ₹2,999). That's a one-time payment — no
+                            subscriptions, no monthly fees, no hidden costs. The web dashboard and all future firmware
+                            updates are included forever.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">
+                        <span>When does it ship?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Batch 1 ships approximately 14 days after your order. Each Rabbit is hand-assembled and
+                            tested. You'll receive tracking details and updates along the way.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">
+                        <span>Can I get a refund?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>If you change your mind before your Rabbit ships, full refund — no questions asked. After
+                            delivery, refunds are handled case-by-case for hardware defects. This is a small indie
+                            project and every pre-order means a lot!</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">
+                        <span>Is the code open source?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>The firmware and web dashboard source code will be available for tinkerers who want to
+                            customize their Rabbit. Hack away!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== ROADMAP ========== -->
+    <section class="roadmap" id="roadmap">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">ROADMAP</span>
+                <h2 class="section-title">What I'm working on</h2>
+                <p class="section-subtitle">Building in the open — here's where things are at.</p>
+            </div>
+
+            <div class="roadmap-timeline">
+                <div class="roadmap-item active">
+                    <div class="roadmap-dot"></div>
+                    <div class="roadmap-card">
+                        <div class="roadmap-meta">
+                            <span class="roadmap-date">Feb 2026</span>
+                            <span class="roadmap-status status-active">In Progress</span>
+                        </div>
+                        <h4>Rabbit V1</h4>
+                        <p>Hardware + firmware + BLE web dashboard working. Mochi animations, Pet mode, Pomodoro, Task
+                            management all functional.</p>
+                    </div>
+                </div>
+
+                <div class="roadmap-item">
+                    <div class="roadmap-dot"></div>
+                    <div class="roadmap-card">
+                        <div class="roadmap-meta">
+                            <span class="roadmap-date">Feb 2026</span>
+                            <span class="roadmap-status status-upcoming">In Progress</span>
+                        </div>
+                        <h4>3D Printed Enclosure</h4>
+                        <p>Custom-designed case that clips onto your monitor bezel or sits on your desk. Multiple color
+                            options.</p>
+                    </div>
+                </div>
+
+                <div class="roadmap-item">
+                    <div class="roadmap-dot"></div>
+                    <div class="roadmap-card">
+                        <div class="roadmap-meta">
+                            <span class="roadmap-date">Feb 2026</span>
+                            <span class="roadmap-status status-upcoming">In Progress</span>
+                        </div>
+                        <h4>Battery + Expansion</h4>
+                        <p>Rechargeable battery so Rabbit can live wire-free. Enhanced speaker for richer sounds and
+                            notification tones.</p>
+                    </div>
+                </div>
+
+                <div class="roadmap-item">
+                    <div class="roadmap-dot"></div>
+                    <div class="roadmap-card">
+                        <div class="roadmap-meta">
+                            <span class="roadmap-date">May 2026</span>
+                            <span class="roadmap-status status-upcoming">Planned</span>
+                        </div>
+                        <h4>AI Integration</h4>
+                        <p>Voice commands, smart scheduling, AI-powered productivity suggestions. Rabbit learns your
+                            work patterns.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FINAL CTA ========== -->
+    <section class="final-cta">
+        <div class="container">
+            <div class="cta-glow"></div>
+            <div class="cta-eyes">
+                <div class="cta-eye"></div>
+                <div class="cta-eye"></div>
+            </div>
+            <h2>Give your desk a friend.</h2>
+            <p>50 spots in Batch 1. Once they're gone, the price goes up.</p>
+            <a href="#pricing" class="btn btn-primary btn-xl">
+                Pre-order for ₹999
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+            </a>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-inner">
+                <div class="footer-brand">
+                    <span class="logo-icon">🐰</span>
+                    <span class="logo-text">Rabbit</span>
+                </div>
+                <div class="footer-links">
+                    <a href="#features">Features</a>
+                    <a href="#pricing">Pricing</a>
+                    <a href="#faq">FAQ</a>
+                    <a href="#roadmap">Roadmap</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Rabbit. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast -->
+    <div class="toast hidden" id="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
