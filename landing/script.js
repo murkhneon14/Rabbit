@@ -70,7 +70,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 // ======== RAZORPAY INTEGRATION ========
 function handlePreorder() {
     // Razorpay integration — replace with your actual key
-    const RAZORPAY_KEY = 'rzp_test_SIV82ewmjjkw8K'; // Replace with your Razorpay key
+    const RAZORPAY_KEY = 'rzp_live_SI56Z1R79a6nVp'; // Replace with your Razorpay key
 
     const options = {
         key: RAZORPAY_KEY,
