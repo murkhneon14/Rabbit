@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐰 Rabbit — Productivity Companion</title>
+    <meta name="description" content="Productivity dashboard for your Rabbit IoT desk companion">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Connection Toast -->
+    <div id="toast" class="toast hidden"></div>
+
+    <!-- App Container -->
+    <div class="app">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <span class="logo-icon">🐰</span>
+                <span class="logo-text">Rabbit</span>
+            </div>
+            <nav class="sidebar-nav">
+                <button class="nav-btn active" data-view="dashboard" id="nav-dashboard">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7" rx="1" />
+                        <rect x="14" y="3" width="7" height="7" rx="1" />
+                        <rect x="3" y="14" width="7" height="7" rx="1" />
+                        <rect x="14" y="14" width="7" height="7" rx="1" />
+                    </svg>
+                    <span>Dashboard</span>
+                </button>
+                <button class="nav-btn" data-view="timer" id="nav-timer">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10" />
+                        <polyline points="12,6 12,12 16,14" />
+                    </svg>
+                    <span>Pomodoro</span>
+                </button>
+                <button class="nav-btn" data-view="tasks" id="nav-tasks">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 11l3 3L22 4" />
+                        <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" />
+                    </svg>
+                    <span>Tasks</span>
+                </button>
+                <button class="nav-btn" data-view="settings" id="nav-settings">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3" />
+                        <path
+                            d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z" />
+                    </svg>
+                    <span>Settings</span>
+                </button>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="connection-status" id="conn-status">
+                    <span class="status-dot offline"></span>
+                    <span class="status-text">Disconnected</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard View -->
+            <section class="view active" id="view-dashboard">
+                <div class="view-header">
+                    <h1>Dashboard</h1>
+                    <div class="device-mode" id="device-mode-badge">
+                        <span class="mode-dot"></span>
+                        <span id="current-mode-text">DEVICE OFFLINE</span>
+                    </div>
+                </div>
+
+                <!-- BLE Connect Banner -->
+                <div class="card ble-connect-card" id="ble-banner">
+                    <div class="ble-connect-content">
+                        <div class="ble-info">
+                            <h3>🔗 Connect to your Rabbit</h3>
+                            <p>Make sure your device is powered on and showing "BLE Ready!" on the screen</p>
+                        </div>
+                        <button class="btn btn-primary btn-lg pulse-btn" id="btn-ble-connect">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" style="margin-right:8px">
+                                <path d="M6.5 6.5l11 11L12 23V1l5.5 5.5-11 11" />
+                            </svg>
+                            Connect via Bluetooth
+                        </button>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card" id="stat-focus">
+                        <div class="stat-icon">🍅</div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="stat-focus-val">0m</span>
+                            <span class="stat-label">Focus Time</span>
+                        </div>
+                    </div>
+                    <div class="stat-card" id="stat-sessions">
+                        <div class="stat-icon">📊</div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="stat-sessions-val">0</span>
+                            <span class="stat-label">Pomodoros</span>
+                        </div>
+                    </div>
+                    <div class="stat-card" id="stat-tasks">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="stat-tasks-val">0</span>
+                            <span class="stat-label">Tasks Done</span>
+                        </div>
+                    </div>
+                    <div class="stat-card" id="stat-streak">
+                        <div class="stat-icon">🔥</div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="stat-streak-val">0</span>
+                            <span class="stat-label">Streak</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Timer -->
+                <div class="card timer-preview" id="dash-timer-card">
+                    <div class="timer-mini">
+                        <div class="timer-ring-container">
+                            <svg class="timer-ring" viewBox="0 0 120 120">
+                                <circle class="ring-bg" cx="60" cy="60" r="52" />
+                                <circle class="ring-progress" id="dash-ring" cx="60" cy="60" r="52"
+                                    stroke-dasharray="326.73" stroke-dashoffset="0" />
+                            </svg>
+                            <div class="timer-display">
+                                <span class="timer-time" id="dash-timer-time">25:00</span>
+                                <span class="timer-label" id="dash-timer-label">Ready</span>
+                            </div>
+                        </div>
+                        <div class="timer-actions">
+                            <button class="btn btn-primary" id="dash-start-btn"
+                                onclick="sendCommand('pomo:start')">Start Focus</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Task -->
+                <div class="card">
+                    <h3>Quick Task</h3>
+                    <div class="task-input-row">
+                        <input type="text" id="dash-task-input" class="input" placeholder="What are you working on?"
+                            maxlength="60">
+                        <button class="btn btn-accent" onclick="sendTask()">Send</button>
+                    </div>
+                    <p class="current-task-label">On device: <strong id="dash-current-task">No task set</strong></p>
+                </div>
+
+                <!-- Pet Reactions -->
+                <div class="card reactions-card">
+                    <h3>🎭 Pet Reactions</h3>
+                    <p class="reactions-subtitle">Tap to change your Rabbit's mood</p>
+                    <div class="reactions-grid">
+                        <button class="reaction-btn" onclick="sendCommand('react:happy')" title="Happy">
+                            <span class="reaction-emoji">😊</span>
+                            <span class="reaction-label">Happy</span>
+                        </button>
+                        <button class="reaction-btn" onclick="sendCommand('react:love')" title="Love">
+                            <span class="reaction-emoji">😍</span>
+                            <span class="reaction-label">Love</span>
+                        </button>
+                        <button class="reaction-btn" onclick="sendCommand('react:excited')" title="Excited">
+                            <span class="reaction-emoji">🤩</span>
+                            <span class="reaction-label">Excited</span>
+                        </button>
+                        <button class="reaction-btn" onclick="sendCommand('react:celebrate')" title="Celebrate">
+                            <span class="reaction-emoji">🎉</span>
+                            <span class="reaction-label">Celebrate</span>
+                        </button>
+                        <button class="reaction-btn" onclick="sendCommand('react:dizzy')" title="Dizzy">
+                            <span class="reaction-emoji">😵‍💫</span>
+                            <span class="reaction-label">Dizzy</span>
+                        </button>
+                        <button class="reaction-btn" onclick="sendCommand('react:angry')" title="Angry">
+                            <span class="reaction-emoji">😡</span>
+                            <span class="reaction-label">Angry</span>
+                        </button>
+                        <button class="reaction-btn" onclick="sendCommand('react:sad')" title="Sad">
+                            <span class="reaction-emoji">😢</span>
+                            <span class="reaction-label">Sad</span>
+                        </button>
+                        <button class="reaction-btn" onclick="sendCommand('react:suspicious')" title="Suspicious">
+                            <span class="reaction-emoji">🤨</span>
+                            <span class="reaction-label">Hmm</span>
+                        </button>
+                        <button class="reaction-btn" onclick="sendCommand('react:stargazing')" title="Stargazing">
+                            <span class="reaction-emoji">✨</span>
+                            <span class="reaction-label">Stars</span>
+                        </button>
+                        <button class="reaction-btn" onclick="sendCommand('react:sleepy')" title="Sleepy">
+                            <span class="reaction-emoji">😴</span>
+                            <span class="reaction-label">Sleepy</span>
+                        </button>
+                        <button class="reaction-btn" onclick="sendCommand('react:whistle')" title="Whistle">
+                            <span class="reaction-emoji">🎵</span>
+                            <span class="reaction-label">Whistle</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Pomodoro Timer View -->
+            <section class="view" id="view-timer">
+                <div class="view-header">
+                    <h1>Pomodoro Timer</h1>
+                </div>
+                <div class="timer-full">
+                    <div class="timer-ring-container large">
+                        <svg class="timer-ring" viewBox="0 0 200 200">
+                            <circle class="ring-bg" cx="100" cy="100" r="88" />
+                            <circle class="ring-progress" id="timer-ring" cx="100" cy="100" r="88"
+                                stroke-dasharray="553.0" stroke-dashoffset="0" />
+                        </svg>
+                        <div class="timer-display large">
+                            <span class="timer-time large" id="timer-time">25:00</span>
+                            <span class="timer-label" id="timer-label">Ready</span>
+                            <span class="timer-session" id="timer-session">#1</span>
+                        </div>
+                    </div>
+                    <div class="timer-controls">
+                        <button class="btn btn-outline" onclick="sendCommand('pomo:reset')"
+                            id="btn-reset">Reset</button>
+                        <button class="btn btn-primary btn-lg" onclick="togglePomo()"
+                            id="btn-pomo-toggle">Start</button>
+                        <button class="btn btn-outline" onclick="sendCommand('pomo:skip')" id="btn-skip">Skip</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tasks View -->
+            <section class="view" id="view-tasks">
+                <div class="view-header">
+                    <h1>Tasks</h1>
+                </div>
+                <div class="card">
+                    <div class="task-input-row">
+                        <input type="text" id="task-input" class="input" placeholder="Add a new task..." maxlength="60">
+                        <button class="btn btn-primary" onclick="addTask()" id="btn-add-task">Add</button>
+                    </div>
+                </div>
+                <div class="task-list" id="task-list">
+                    <!-- Tasks populated by JS -->
+                </div>
+                <div class="completed-section" id="completed-section" style="display:none">
+                    <h3>Completed</h3>
+                    <div id="completed-list"></div>
+                </div>
+            </section>
+
+            <!-- Settings View -->
+            <section class="view" id="view-settings">
+                <div class="view-header">
+                    <h1>Settings</h1>
+                </div>
+                <div class="card" style="border-color: rgba(0,212,170,0.3)">
+                    <h3>🔗 Bluetooth Connection</h3>
+                    <p style="font-size:0.85rem;color:var(--text-secondary);margin-bottom:1rem">
+                        Connect to your Rabbit companion via Bluetooth Low Energy.
+                        Works in Chrome and Edge browsers.
+                    </p>
+                    <button class="btn btn-primary btn-lg" onclick="connectBLE()" style="width:100%">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" style="margin-right:8px;vertical-align:middle">
+                            <path d="M6.5 6.5l11 11L12 23V1l5.5 5.5-11 11" />
+                        </svg>
+                        Connect via Bluetooth
+                    </button>
+                </div>
+                <div class="card">
+                    <h3>Device Controls</h3>
+                    <div class="mode-buttons">
+                        <button class="btn btn-outline" onclick="sendCommand('mode:pet')">🎭 Pet</button>
+                        <button class="btn btn-outline" onclick="sendCommand('mode:clock')">🕐 Clock</button>
+                        <button class="btn btn-outline" onclick="sendCommand('mode:pomo')">🍅 Pomodoro</button>
+                        <button class="btn btn-outline" onclick="sendCommand('mode:task')">📋 Task</button>
+                        <button class="btn btn-outline" onclick="sendCommand('mode:stats')">📊 Stats</button>
+                    </div>
+                    <div class="settings-field" style="margin-top:1rem">
+                        <button class="btn btn-outline" onclick="sendCommand('mute:on')">🔇 Mute</button>
+                        <button class="btn btn-outline" onclick="sendCommand('mute:off')">🔊 Unmute</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
