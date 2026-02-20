@@ -986,6 +986,55 @@ body {
     color: var(--accent-secondary);
 }
 
+/* ======== MOCHI FACES CARD ======== */
+.mochi-card {
+    border-color: rgba(255, 140, 90, 0.25) !important;
+    background: linear-gradient(135deg, rgba(255, 140, 90, 0.04), rgba(255, 80, 120, 0.04)) !important;
+}
+
+.mochi-card h3 {
+    background: linear-gradient(135deg, #ff8c5a, #ff5078);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.mochi-btn:hover {
+    border-color: rgba(255, 140, 90, 0.5) !important;
+    box-shadow: 0 8px 24px rgba(255, 120, 80, 0.15) !important;
+}
+
+.mochi-btn:hover::before {
+    background: radial-gradient(circle at center, rgba(255, 140, 90, 0.12) 0%, transparent 70%) !important;
+}
+
+.mochi-btn:hover .reaction-label {
+    color: #ff8c5a !important;
+}
+
+.mochi-controls {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+.mochi-loop-btn {
+    flex: 1;
+    background: linear-gradient(135deg, #ff8c5a, #ff5078) !important;
+    color: #fff !important;
+    font-weight: 600;
+    border: none !important;
+}
+
+.mochi-loop-btn:hover {
+    box-shadow: 0 6px 24px rgba(255, 120, 80, 0.3) !important;
+    transform: translateY(-2px);
+}
+
+.mochi-stop-btn {
+    flex-shrink: 0;
+}
+
 /* ======== RESPONSIVE ======== */
 @media (max-width: 900px) {
     .sidebar {

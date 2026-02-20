@@ -209,6 +209,71 @@
                         </button>
                     </div>
                 </div>
+
+                <!-- Mochi Reactions -->
+                <div class="card reactions-card mochi-card">
+                    <h3>🍡 Mochi Faces</h3>
+                    <p class="reactions-subtitle">Dasai Mochi animated expressions on your OLED</p>
+                    <div class="reactions-grid">
+                        <button class="reaction-btn mochi-btn" onclick="sendCommand('mochi:idle')" title="Idle">
+                            <span class="reaction-emoji">😐</span>
+                            <span class="reaction-label">Idle</span>
+                        </button>
+                        <button class="reaction-btn mochi-btn" onclick="sendCommand('mochi:happy')" title="Happy">
+                            <span class="reaction-emoji">😊</span>
+                            <span class="reaction-label">Happy</span>
+                        </button>
+                        <button class="reaction-btn mochi-btn" onclick="sendCommand('mochi:love')" title="Love">
+                            <span class="reaction-emoji">🥰</span>
+                            <span class="reaction-label">Love</span>
+                        </button>
+                        <button class="reaction-btn mochi-btn" onclick="sendCommand('mochi:excited')" title="Excited">
+                            <span class="reaction-emoji">🤩</span>
+                            <span class="reaction-label">Excited</span>
+                        </button>
+                        <button class="reaction-btn mochi-btn" onclick="sendCommand('mochi:angry')" title="Angry">
+                            <span class="reaction-emoji">😡</span>
+                            <span class="reaction-label">Angry</span>
+                        </button>
+                        <button class="reaction-btn mochi-btn" onclick="sendCommand('mochi:sad')" title="Sad">
+                            <span class="reaction-emoji">😢</span>
+                            <span class="reaction-label">Sad</span>
+                        </button>
+                        <button class="reaction-btn mochi-btn" onclick="sendCommand('mochi:dizzy')" title="Dizzy">
+                            <span class="reaction-emoji">😵</span>
+                            <span class="reaction-label">Dizzy</span>
+                        </button>
+                        <button class="reaction-btn mochi-btn" onclick="sendCommand('mochi:sleepy')" title="Sleepy">
+                            <span class="reaction-emoji">😴</span>
+                            <span class="reaction-label">Sleepy</span>
+                        </button>
+                        <button class="reaction-btn mochi-btn" onclick="sendCommand('mochi:celebrate')"
+                            title="Celebrate">
+                            <span class="reaction-emoji">🎊</span>
+                            <span class="reaction-label">Celebrate</span>
+                        </button>
+                        <button class="reaction-btn mochi-btn" onclick="sendCommand('mochi:cool')" title="Cool">
+                            <span class="reaction-emoji">😎</span>
+                            <span class="reaction-label">Cool</span>
+                        </button>
+                        <button class="reaction-btn mochi-btn" onclick="sendCommand('mochi:shock')" title="Shock">
+                            <span class="reaction-emoji">😱</span>
+                            <span class="reaction-label">Shock</span>
+                        </button>
+                        <button class="reaction-btn mochi-btn" onclick="sendCommand('mochi:wink')" title="Wink">
+                            <span class="reaction-emoji">😉</span>
+                            <span class="reaction-label">Wink</span>
+                        </button>
+                    </div>
+                    <div class="mochi-controls">
+                        <button class="btn btn-accent mochi-loop-btn" onclick="sendCommand('mode:mochi')">
+                            ▶ Play All Emotes Loop
+                        </button>
+                        <button class="btn btn-outline mochi-stop-btn" onclick="sendCommand('mochi:stop')">
+                            ◼ Stop & Exit
+                        </button>
+                    </div>
+                </div>
             </section>
 
             <!-- Pomodoro Timer View -->
@@ -286,6 +351,7 @@
                         <button class="btn btn-outline" onclick="sendCommand('mode:pomo')">🍅 Pomodoro</button>
                         <button class="btn btn-outline" onclick="sendCommand('mode:task')">📋 Task</button>
                         <button class="btn btn-outline" onclick="sendCommand('mode:stats')">📊 Stats</button>
+                        <button class="btn btn-outline" onclick="sendCommand('mode:mochi')">🍡 Mochi</button>
                     </div>
                     <div class="settings-field" style="margin-top:1rem">
                         <button class="btn btn-outline" onclick="sendCommand('mute:on')">🔇 Mute</button>

@@ -187,7 +187,7 @@ function handleStatusUpdate(data) {
     if (modeText && data.m) {
         const modeLabels = {
             pet: '🎭 PET', clock: '🕐 CLOCK', pomodoro: '🍅 FOCUS',
-            task: '📋 TASK', stats: '📊 STATS'
+            task: '📋 TASK', stats: '📊 STATS', mochi: '🍡 MOCHI'
         };
         modeText.textContent = modeLabels[data.m] || data.m.toUpperCase();
     }
@@ -351,7 +351,8 @@ function toggleTask(id) {
     if (task) {
         task.done = !task.done;
         if (task.done && connected) {
-            sendCommand('task:' + task.text);
+            // Send task:done to device → triggers happy mochi emote celebration!
+            sendCommand('task:done');
         }
         saveTasks();
         renderTasks();

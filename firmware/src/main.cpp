@@ -37,10 +37,11 @@
 #include "face_renderer.h"
 #include "pomodoro.h"
 #include "ble_handler.h"
+#include "mochi_player.h"
 
 // ---- Device Modes ----
-enum DeviceMode { MODE_PET, MODE_CLOCK, MODE_POMODORO, MODE_TASK, MODE_STATS, MODE_COUNT };
-const char* modeNames[] = {"pet", "clock", "pomodoro", "task", "stats"};
+enum DeviceMode { MODE_PET, MODE_CLOCK, MODE_POMODORO, MODE_TASK, MODE_STATS, MODE_MOCHI, MODE_COUNT };
+const char* modeNames[] = {"pet", "clock", "pomodoro", "task", "stats", "mochi"};
 const char* pomoStateNames[] = {"idle", "work", "break", "longbreak", "paused"};
 
 // ---- Global Objects ----
@@ -51,9 +52,10 @@ FaceRenderer face;
 Pomodoro pomo;
 BLEHandler ble;
 Preferences prefs;
+MochiPlayer mochi;
 
 // ---- State ----
-DeviceMode currentMode = MODE_PET;
+DeviceMode currentMode = MODE_MOCHI;
 char currentTask[64] = "No task set";
 uint8_t streak = 0;
 uint8_t tasksCompleted = 0;
@@ -133,6 +135,14 @@ unsigned long clockUITimer  = 0;
 unsigned long lastInteract  = 0;
 unsigned long nextBlink     = 0;
 
+// ---- Mochi idle timeout (10 min → Pet mode → Sleep) ----
+unsigned long mochiLastInteract = 0;
+#define MOCHI_IDLE_TIMEOUT_MS (10UL * 60 * 1000)  // 10 minutes
+
+// ---- Mochi randomized emote playback ----
+unsigned long mochiEmoteTimer = 0;
+#define MOCHI_EMOTE_CYCLE_MS  4000  // Switch random emote every 4 seconds
+
 // ---- Boredom sub-state for fly tracking ----
 float flyX = 0, flyY = 0;
 float flyVx = 2.5f, flyVy = 1.8f;
@@ -142,8 +152,10 @@ int   boredomStage = 0;
 // ---- Pending actions (set by BLE callback, run in main loop) ----
 volatile bool pendingFocusIntro = false;
 volatile bool pendingReaction = false;
+volatile bool pendingMochiEmote = false;
 char pendingReactionName[20] = "";
 char pendingFocusTask[64] = "";
+char pendingMochiName[20] = "";
 
 // ======== Forward Declarations ========
 void handleTouch(TouchEvent evt);
@@ -167,6 +179,8 @@ void triggerReaction(const char* reaction);
 void drawSparkle(int x, int y);
 void drawFly(int x, int y);
 void playFocusIntro();
+void drawMochiMode();
+void triggerMochiEmote(const char* emoteName);
 
 // ======== SETUP ========
 void setup() {
@@ -191,6 +205,7 @@ void setup() {
     speaker.begin(PIN_SPEAKER);
     touch.begin(PIN_TOUCH);
     face.begin(&display);
+    mochi.begin(&display);
     pomo.begin();
 
     // Load saved stats
@@ -226,10 +241,16 @@ void setup() {
     lastStretch = millis();
     lastInteract = millis();
     lastBoredomAction = millis();
+    mochiLastInteract = millis();
+    mochiEmoteTimer = millis();
     reactionTimer = 0;
     clockUITimer = 0;
 
-    Serial.println("Ready!");
+    // Boot into Mochi mode with randomized emotes
+    currentMode = MODE_MOCHI;
+    mochi.playEmote(MOCHI_EMOTES[random(0, MOCHI_EMOTE_COUNT)].name, true);
+
+    Serial.println("Ready! (Mochi mode)");
 }
 
 // ======== MAIN LOOP ========
@@ -248,11 +269,34 @@ void loop() {
         triggerReaction(pendingReactionName);
     }
 
+    // ---- Handle pending Mochi emote (from BLE thread) ----
+    if (pendingMochiEmote) {
+        pendingMochiEmote = false;
+        triggerMochiEmote(pendingMochiName);
+    }
+
+    // ---- Mochi idle timeout: 10 min untouched → Pet mode → Sleep ----
+    if (currentMode == MODE_MOCHI && (now - mochiLastInteract >= MOCHI_IDLE_TIMEOUT_MS)) {
+        Serial.println("Mochi idle 10 min → Pet mode (sleep)");
+        mochi.stop();
+        currentMode = MODE_PET;
+        lastInteract = millis() - 120000;  // Jump straight to sleep stage
+        lastBoredomAction = millis();
+    }
+
+    // ---- Mochi randomized emote cycling ----
+    if (currentMode == MODE_MOCHI && mochi.isPlaying() && (now - mochiEmoteTimer >= MOCHI_EMOTE_CYCLE_MS)) {
+        mochiEmoteTimer = now;
+        uint8_t randIdx = random(0, MOCHI_EMOTE_COUNT);
+        mochi.playEmote(MOCHI_EMOTES[randIdx].name, true);
+    }
+
     // Touch input
     TouchEvent evt = touch.update();
     if (evt != TOUCH_NONE) {
         lastInteract = now;
         lastBoredomAction = now;
+        mochiLastInteract = now;  // Reset Mochi idle timer on touch
         handleTouch(evt);
     }
 
@@ -273,6 +317,10 @@ void loop() {
     // Clock overlay (long press)
     if (now < clockUITimer) {
         drawClockOverlay();
+    }
+    // Mochi animation update (runs independently of normal display)
+    else if (currentMode == MODE_MOCHI && mochi.isPlaying()) {
+        mochi.update();  // MochiPlayer handles its own frame timing
     }
     // Normal display
     else if (now - lastDisplay >= DISPLAY_UPDATE_MS) {
@@ -318,6 +366,12 @@ void handleTouch(TouchEvent evt) {
         case TOUCH_TAP_1:
             if (currentMode == MODE_PET) {
                 firePetReaction(1);
+            } else if (currentMode == MODE_MOCHI) {
+                // Cycle through Mochi emotes
+                speaker.playClick();
+                static uint8_t mochiEmoteIdx = 0;
+                mochiEmoteIdx = (mochiEmoteIdx + 1) % mochi.getEmoteCount();
+                mochi.playEmote(mochi.getEmoteName(mochiEmoteIdx), true);
             } else if (currentMode == MODE_POMODORO) {
                 speaker.playClick();
                 if (pomo.getState() == POMO_IDLE) {
@@ -330,15 +384,9 @@ void handleTouch(TouchEvent evt) {
                     pomo.pause();
                     ble.sendEvent("paused");
                 }
-            } else if (currentMode == MODE_TASK) {
-                speaker.playClick();
-                tasksCompleted++;
-                streak++;
-                saveStats();
-                speaker.playTaskComplete();
-                ble.sendEvent("task_done");
-                strncpy(currentTask, "No task set", sizeof(currentTask));
             } else {
+                // No tap-to-complete on task mode (prevents BLE disconnect)
+                // Task completion is handled from the web dashboard
                 speaker.playClick();
             }
             break;
@@ -385,8 +433,26 @@ void handleTouch(TouchEvent evt) {
             if (currentMode == MODE_POMODORO) {
                 pomo.reset();
                 ble.sendEvent("reset");
+            } else if (currentMode == MODE_MOCHI) {
+                // Mochi → Pet
+                mochi.stop();
+                currentMode = MODE_PET;
+                lastInteract = millis();
+            } else if (currentMode == MODE_PET) {
+                // Pet → Clock
+                currentMode = MODE_CLOCK;
+            } else if (currentMode == MODE_CLOCK) {
+                // Clock → Mochi
+                currentMode = MODE_MOCHI;
+                mochiLastInteract = millis();
+                mochiEmoteTimer = millis();
+                mochi.playEmote(MOCHI_EMOTES[random(0, MOCHI_EMOTE_COUNT)].name, true);
             } else {
-                clockUITimer = millis() + 5000;
+                // Any other mode → Mochi (entry point of cycle)
+                currentMode = MODE_MOCHI;
+                mochiLastInteract = millis();
+                mochiEmoteTimer = millis();
+                mochi.playEmote(MOCHI_EMOTES[random(0, MOCHI_EMOTE_COUNT)].name, true);
             }
             break;
 
@@ -536,6 +602,7 @@ void updateDisplay() {
         case MODE_POMODORO: drawPomodoroMode(); break;
         case MODE_TASK:     drawTaskMode(); break;
         case MODE_STATS:    drawStatsMode(); break;
+        case MODE_MOCHI:    drawMochiMode(); break;
         default: break;
     }
 
@@ -944,7 +1011,7 @@ void drawTaskMode() {
     int y = 18;
     int len = strlen(currentTask);
     int pos = 0;
-    while (pos < len && y < 48) {
+    while (pos < len && y < 54) {
         int lineLen = min(21, len - pos);
         char line[22];
         strncpy(line, currentTask + pos, lineLen);
@@ -955,8 +1022,9 @@ void drawTaskMode() {
         pos += lineLen;
     }
 
-    display.setCursor(10, 54);
-    display.print("Tap: complete");
+    // Show hint — tasks are completed from the web dashboard
+    display.setCursor(8, 56);
+    display.print("Complete via web");
 }
 
 void drawStatsMode() {
@@ -981,6 +1049,32 @@ void drawStatsMode() {
     snprintf(buf, sizeof(buf), "Streak: %d", streak);
     display.setCursor(4, 54);
     display.print(buf);
+}
+
+// ============================================================
+//  MOCHI MODE — Randomized emote playback
+// ============================================================
+void drawMochiMode() {
+    // If Mochi player is active, it handles its own rendering
+    // via mochi.update() in the main loop.
+    // This function only runs if Mochi isn't playing yet (startup)
+    if (!mochi.isPlaying()) {
+        // Start with a random emote
+        uint8_t randIdx = random(0, MOCHI_EMOTE_COUNT);
+        mochi.playEmote(MOCHI_EMOTES[randIdx].name, true);
+        mochiLastInteract = millis();
+        mochiEmoteTimer = millis();
+    }
+}
+
+// ---- Trigger a specific Mochi emote (from BLE) ----
+void triggerMochiEmote(const char* emoteName) {
+    currentMode = MODE_MOCHI;
+    lastInteract = millis();
+    mochiLastInteract = millis();
+    mochiEmoteTimer = millis();
+    mochi.playEmote(emoteName, true);
+    Serial.printf("Mochi emote: %s\n", emoteName);
 }
 
 // ======== HELPERS ========
@@ -1040,17 +1134,29 @@ void onBLECommand(const char* cmd) {
     else if (c == "pomo:resume") { pomo.resume(); }
     else if (c == "pomo:reset")  { pomo.reset(); }
     else if (c == "pomo:skip")   { pomo.skip(); }
-    else if (c == "mode:pet")    { currentMode = MODE_PET; lastInteract = millis(); }
-    else if (c == "mode:clock")  { currentMode = MODE_CLOCK; }
-    else if (c == "mode:pomo")   { currentMode = MODE_POMODORO; }
-    else if (c == "mode:task")   { currentMode = MODE_TASK; }
-    else if (c == "mode:stats")  { currentMode = MODE_STATS; }
+    else if (c == "mode:pet")    { mochi.stop(); currentMode = MODE_PET; lastInteract = millis(); }
+    else if (c == "mode:clock")  { mochi.stop(); currentMode = MODE_CLOCK; }
+    else if (c == "mode:pomo")   { mochi.stop(); currentMode = MODE_POMODORO; }
+    else if (c == "mode:task")   { mochi.stop(); currentMode = MODE_TASK; }
+    else if (c == "mode:stats")  { mochi.stop(); currentMode = MODE_STATS; }
+    else if (c == "mode:mochi")  { currentMode = MODE_MOCHI; mochiLastInteract = millis(); mochiEmoteTimer = millis(); mochi.playEmote(MOCHI_EMOTES[random(0, MOCHI_EMOTE_COUNT)].name, true); }
+    else if (c == "mochi:stop")  { mochi.stop(); currentMode = MODE_PET; lastInteract = millis(); }
     else if (c.startsWith("time:")) {
         // Sync real time — dashboard sends Unix epoch seconds
         syncEpoch = strtoul(c.substring(5).c_str(), NULL, 10);
         syncMillis = millis();
         timeSynced = true;
         Serial.printf("Time synced: %lu\n", syncEpoch);
+    }
+    else if (c == "task:done") {
+        // Task completed from web — show happy mochi celebration!
+        tasksCompleted++;
+        streak++;
+        saveStats();
+        strncpy(pendingMochiName, "happy", sizeof(pendingMochiName));
+        pendingMochiEmote = true;
+        strncpy(currentTask, "No task set", sizeof(currentTask));
+        ble.sendEvent("task_done");
     }
     else if (c.startsWith("task:")) {
         strncpy(currentTask, c.substring(5).c_str(), sizeof(currentTask) - 1);
@@ -1069,6 +1175,12 @@ void onBLECommand(const char* cmd) {
         strncpy(pendingReactionName, c.substring(6).c_str(), sizeof(pendingReactionName) - 1);
         pendingReactionName[sizeof(pendingReactionName) - 1] = '\0';
         pendingReaction = true;
+    }
+    else if (c.startsWith("mochi:")) {
+        // Play specific Mochi emote — set flag for main loop
+        strncpy(pendingMochiName, c.substring(6).c_str(), sizeof(pendingMochiName) - 1);
+        pendingMochiName[sizeof(pendingMochiName) - 1] = '\0';
+        pendingMochiEmote = true;
     }
     else if (c == "mute:on")  { speaker.setMute(true); }
     else if (c == "mute:off") { speaker.setMute(false); }
