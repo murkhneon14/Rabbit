@@ -1,35 +1,10 @@
 import { NextResponse } from "next/server";
 import Razorpay from "razorpay";
-import fs from "fs";
-import path from "path";
 
 const razorpay = new Razorpay({
     key_id: process.env.RAZORPAY_KEY_ID || "",
     key_secret: process.env.RAZORPAY_KEY_SECRET || "",
 });
-
-const ORDERS_FILE = path.join(process.cwd(), "data", "orders.json");
-
-function ensureDataDir() {
-    const dir = path.dirname(ORDERS_FILE);
-    if (!fs.existsSync(dir)) {
-        fs.mkdirSync(dir, { recursive: true });
-    }
-    if (!fs.existsSync(ORDERS_FILE)) {
-        fs.writeFileSync(ORDERS_FILE, "[]", "utf-8");
-    }
-}
-
-function readOrders() {
-    ensureDataDir();
-    const data = fs.readFileSync(ORDERS_FILE, "utf-8");
-    return JSON.parse(data);
-}
-
-function writeOrders(orders: unknown[]) {
-    ensureDataDir();
-    fs.writeFileSync(ORDERS_FILE, JSON.stringify(orders, null, 2), "utf-8");
-}
 
 export async function POST(request: Request) {
     try {
@@ -61,20 +36,22 @@ export async function POST(request: Request) {
                 customer_name: name,
                 customer_phone: phone,
                 customer_email: customerDetails.email || "",
-                shipping_address: `${address.line1}, ${address.line2 || ""}, ${address.city}, ${address.state} - ${address.pincode}`,
+                shipping_address_line1: address.line1,
+                shipping_address_line2: address.line2 || "",
+                shipping_city: address.city,
+                shipping_state: address.state,
+                shipping_pincode: address.pincode,
             },
         });
 
-        // Save order to local file
-        const orders = readOrders();
-        orders.push({
+        // Log order for debugging (visible in Vercel logs)
+        console.log("Order created:", {
             orderId: order.id,
             amount: amount,
-            status: "created",
-            customerDetails,
-            createdAt: new Date().toISOString(),
+            customer: name,
+            phone: phone,
+            city: address.city,
         });
-        writeOrders(orders);
 
         return NextResponse.json({
             orderId: order.id,
