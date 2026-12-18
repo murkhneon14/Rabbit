@@ -1,0 +1,23 @@
+# deps / builds
+node_modules/
+.next/
+out/
+build/
+.vercel/
+
+# platformio
+firmware/.pio/
+firmware/.vscode/
+
+# secrets
+.env
+.env*.local
+
+# local order data (has customer details)
+store/data/orders.json
+
+# os / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
