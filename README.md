@@ -1,6 +1,6 @@
 # Rabbit
 
-A small desk buddy I built to help me focus. It's an ESP32-C3 with a 0.96" OLED for a face, a touch sensor and a tiny speaker, all inside a 3D printed case. It runs a pomodoro timer, shows the task you're working on, and has a bit of a personality. Tap it and it reacts, leave it alone for long enough and it gets bored and falls asleep.
+A small desk buddy I built to help me focus. It's an ESP32-C3 with a small ST7789 TFT for a face, a touch sensor and a tiny speaker, all inside a 3D printed case. It runs a pomodoro timer, shows the task you're working on, and has a bit of a personality. Tap it and it reacts, leave it alone for long enough and it gets bored and falls asleep.
 
 Live site: https://rabbit-ak2d.vercel.app/
 
@@ -33,9 +33,10 @@ media/      pictures and clips of the build
 ## Hardware
 
 - ESP32-C3 board
-- SSD1306 128x64 OLED (I2C on GPIO 20/21)
+- ST7789 TFT display (SPI)
 - TTP223 touch sensor (GPIO 3)
 - small speaker (GPIO 2)
+- Li-ion battery with a charging module
 - 3D printed case
 
 ![printed case](media/printed-case.jpg)
@@ -58,8 +59,12 @@ It needs `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` in `store/.env.local`.
 
 More detail on wiring and troubleshooting is in [SETUP.md](SETUP.md). Some of it is from the older MQTT version, before I switched to Bluetooth.
 
+## Known issue
+
+Bluetooth keeps dropping when I use the dashboard, mostly on the task list page. It connects fine and then just disconnects on its own after a few actions there. I haven't pinned down whether it's the ESP32-C3 itself or my firmware. My guesses right now are a power dip when the radio runs at max TX power on battery, or the command handler doing too much work (display/sound) inside the BLE write callback. I put the project on pause for a bit because of this, and fixing it is the next thing I want to do.
+
 ## Next up
 
-- battery + charging so it doesn't need a cable
+- fix the BLE disconnect
 - better case (the current one still has some print artifacts lol)
 - more animations
